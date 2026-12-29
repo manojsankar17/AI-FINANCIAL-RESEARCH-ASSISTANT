@@ -197,6 +197,158 @@ data.
 -   **Testing and deployment:** Tracing, RAG evaluation, guardrail and
     failure tests, and containerized deployment.
 
+## Development Roadmap – Three Phases
+
+The AI Financial Research Assistant will be developed incrementally through three phases. Each phase will introduce additional capabilities, starting with a simple financial chatbot and progressing towards a complete AI-powered financial research assistant.
+
+The objective is to build and validate each version before moving to the next phase.
+
+### Phase 1 – Version 1.0: Basic Financial Chatbot
+
+**Objective:** Develop a simple AI chatbot that understands and explains basic financial concepts in beginner-friendly language.
+
+**Planned Features:**
+- Simple conversational chatbot interface.
+- Integration with an LLM API for AI-generated responses.
+- Explanations of financial terms such as EBITDA, P/E ratio, ROI, and EPS.
+- Basic conversational context and chat history within a session.
+- Educational financial question-answering.
+- Basic input handling and error management.
+
+**Proposed Technologies:**
+- Frontend: Streamlit
+- Backend and application logic: Python
+- AI Model: Claude API or another suitable LLM API
+- Configuration: Python virtual environment and environment variables.
+
+**Expected Outcome:**
+
+A functional financial chatbot capable of answering basic financial questions and explaining financial concepts in simple language.
+
+### Phase 2 – Version 2.0: Knowledge-Based Financial Assistant
+
+**Objective:** Upgrade the basic chatbot with document understanding, trusted financial knowledge retrieval, and basic financial market data integration.
+
+**Planned Features:**
+- Upload and process financial PDF documents and annual reports.
+- Extract and divide documents into smaller text chunks.
+- Implement Retrieval-Augmented Generation (RAG).
+- Generate embeddings for financial document passages.
+- Store and retrieve document embeddings using Qdrant.
+- Retrieve relevant information before generating answers.
+- Provide source citations and document references.
+- Integrate yfinance for basic stock prices and company fundamentals.
+- Introduce basic Python-based financial calculations.
+- Develop backend API endpoints for application communication.
+
+**Proposed Technologies:**
+- Frontend: Streamlit
+- Backend: FastAPI
+- AI Model: Claude API
+- RAG: Document processing and retrieval pipeline
+- Vector Database: Qdrant
+- Embedding Model: bge-m3
+- Financial Data: yfinance
+- Database: PostgreSQL
+
+**Expected Outcome:**
+
+A knowledge-based financial assistant that can answer questions using uploaded financial documents, provide relevant source references, retrieve basic market information, and perform simple financial calculations.
+
+### Phase 3 – Version 3.0: Complete AI Financial Research Assistant
+
+**Objective:** Transform the knowledge-based assistant into an intelligent financial research agent capable of coordinating multiple tools, retrieving financial information, performing verified calculations, and generating structured research answers.
+
+**Planned Features:**
+
+**1. AI Agent and Workflow Management**
+- Integrate LangGraph for agent orchestration.
+- Manage multi-step financial research workflows.
+- Select appropriate tools based on user intent.
+- Maintain workflow state and conversation context.
+
+**2. MCP-Based Financial Data Integration**
+- Develop an MCP server using FastMCP.
+- Expose financial data retrieval functions as MCP tools.
+- Integrate yfinance for financial prices and company fundamentals.
+- Keep the financial data provider replaceable, with Finnhub as a proposed alternative.
+
+**3. Verified Financial Calculations**
+- Implement a dedicated Python calculation engine.
+- Calculate financial ratios such as P/E, EPS, and net margin.
+- Calculate revenue growth and other supported financial metrics.
+- Compare multiple companies using verified numerical inputs.
+- Prevent the LLM from performing financial arithmetic.
+
+**4. Advanced RAG Implementation**
+- Integrate hybrid retrieval using BM25 and vector search.
+- Use bge-m3 for semantic embeddings.
+- Implement a reranker to improve retrieved document relevance.
+- Improve citation accuracy and source-grounded responses.
+
+**5. Structured Answers and Safety**
+- Implement a fixed JSON response structure.
+- Separate cited facts from labelled interpretation.
+- Display financial data sources and retrieval dates.
+- Add guardrails to refuse personalized investment advice.
+- Provide educational alternatives when prohibited advice is requested.
+
+**6. Monitoring, Evaluation and Deployment**
+- Integrate Langfuse for monitoring prompts, tool calls, and application performance.
+- Use RAGAS to evaluate retrieval and answer quality.
+- Test tool failures, guardrails, and incorrect or missing data.
+- Containerize application services using Docker Compose.
+
+**Proposed Technologies:**
+- Frontend: Next.js
+- Backend: FastAPI
+- Agent Framework: LangGraph
+- LLM: Claude Sonnet
+- MCP Integration: FastMCP
+- Financial Data: yfinance / Finnhub
+- Vector Database: Qdrant
+- Keyword Retrieval: BM25
+- Embeddings: bge-m3
+- Reranking: Reranker
+- Calculations: Python
+- Relational Database: PostgreSQL
+- Caching: Redis
+- Monitoring: Langfuse
+- Evaluation: RAGAS
+- Deployment: Docker Compose
+
+**Expected Outcome:**
+
+A complete AI Financial Research Assistant that combines document-based knowledge retrieval, MCP-connected financial data tools, Python-verified calculations, and AI-powered explanations to deliver structured, source-backed financial research.
+
+### Phase-Wise Development Comparison
+
+| Capability | Phase 1 | Phase 2 | Phase 3 |
+|---|---|---|---|
+| Financial chatbot | Yes | Yes | Yes |
+| Financial explanations | Yes | Yes | Yes |
+| PDF understanding | No | Yes | Yes |
+| RAG implementation | No | Basic | Advanced |
+| Source citations | No | Yes | Yes |
+| Market data integration | No | Basic | MCP tools |
+| Python calculations | No | Basic | Advanced |
+| Company comparison | No | Basic | Advanced |
+| AI agent orchestration | No | No | LangGraph |
+| Advanced retrieval | No | No | Hybrid + Reranking |
+| Monitoring and evaluation | Basic testing | Basic testing | Langfuse + RAGAS |
+
+### Development Strategy
+
+The project will follow an incremental development approach:
+
+1. **Phase 1 – Build the Foundation:** Develop a working financial chatbot and establish the basic application structure.
+2. **Phase 2 – Add Financial Knowledge:** Introduce document processing, RAG, citations, market data integration, and basic calculations.
+3. **Phase 3 – Build the Intelligent Research Agent:** Integrate LangGraph, MCP tools, advanced retrieval, verified calculations, guardrails, monitoring, and deployment.
+
+Each phase will be tested and validated before progressing to the next version.
+
+**Note:** All three phases represent the proposed development plan. Features will be considered implemented only after development and successful testing.
+
 ## Team
 
   Role            Name
